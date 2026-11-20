@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SiSaSh | Thrift Aesthetic Store</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Syne:wght@800&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --sand:#efe6d6; --sage:#a3b18a; --moss:#588157; --cocoa:#4a3728; --butter:#f2d98d; }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Poppins',sans-serif; background-color:var(--sand); color:var(--cocoa); }
+    h1,h2,h3,h4,.navbar-brand { font-family:'Syne',sans-serif; }
+
+    .top-strip { background-color:var(--cocoa); color:var(--butter); text-align:center; padding:8px; font-size:14px; }
+    .navbar { background-color:var(--sand); border-bottom:2px solid var(--cocoa); }
+    .navbar-brand { font-size:30px; color:var(--cocoa); }
+    .navbar-brand span { color:var(--moss); }
+    .nav-link { color:var(--cocoa); font-weight:500; }
+
+    .btn-cocoa { background-color:var(--cocoa); color:var(--sand); border-radius:0; padding:10px 24px; font-weight:600; }
+    .btn-cocoa:hover { background-color:var(--moss); color:white; }
+
+    .slide { min-height:460px; display:flex; align-items:center; padding:40px 0; }
+    .slide h1 { font-size:58px; line-height:1.05; }
+    .slide img { width:100%; max-width:320px; border:3px solid var(--cocoa); }
+
+    .section-title { text-align:center; margin:60px 0 30px; font-size:36px; }
+
+    .cat-img { width:130px; height:130px; border-radius:50%; border:2px solid var(--cocoa); object-fit:cover; }
+
+    .product-card { border:2px solid var(--cocoa); border-radius:0; background-color:#fbf7ef; cursor:pointer; height:100%; }
+    .product-card:hover { background-color:var(--butter); }
+    .product-card img { width:100%; border-bottom:2px solid var(--cocoa); }
+    .old-price { text-decoration:line-through; color:gray; font-size:14px; }
+    .off { color:var(--moss); font-weight:600; font-size:14px; }
+    .desc { font-size:14px; margin:6px 0; }
+
+    .offer-box { padding:40px 20px; text-align:center; border:2px solid var(--cocoa); height:100%; }
+    .offer-box h2 { font-size:46px; }
+
+    .mood-board { column-count:3; column-gap:15px; }
+    .mood { break-inside:avoid; margin-bottom:15px; padding:20px; font-weight:600; border:2px solid var(--cocoa); }
+
+    .news { background-color:var(--moss); color:white; padding:60px 0; margin-top:70px; }
+    footer { background-color:var(--cocoa); color:var(--sand); padding:40px 0 20px; }
+
+    @media (max-width:768px) {
+      .slide h1 { font-size:38px; }
+      .mood-board { column-count:2; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-strip">free shipping on orders above Rs.999 | thrifted, not trashed</div>
+
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Si<span>Sa</span>Sh</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#drops">New Drops</a></li>
+          <li class="nav-item"><a class="nav-link" href="#offers">Offers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+
+        <input class="form-control me-2" type="search" id="searchBox" placeholder="search cozy fits..." onkeyup="searchItems()" style="max-width:200px;">
+        <button class="btn btn-cocoa" onclick="showCart()">Cart (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="home" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <div class="slide" style="background-color:var(--sage);">
+          <div class="container"><div class="row align-items-center">
+            <div class="col-md-7">
+              <h1>Old clothes.<br>New main character era.</h1>
+              <p class="fs-5 mt-3">Preloved fits picked by us, up to 70% off.</p>
+              <a href="#drops" class="btn btn-cocoa">Start thrifting</a>
+            </div>
+            <div class="col-md-5 text-center"><img src="brown jacket.jpeg" alt="corduroy jacket"></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="slide" style="background-color:var(--butter);">
+          <div class="container"><div class="row align-items-center">
+            <div class="col-md-7">
+              <h1>Buy 1 Get 1<br>on all tote bags</h1>
+              <p class="fs-5 mt-3">Carry your books and your vibe.</p>
+              <a href="#offers" class="btn btn-cocoa">See offers</a>
+            </div>
+            <div class="col-md-5 text-center"><img src="tote.jpeg" alt="tote bag"></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="slide" style="background-color:#d9c2a3;">
+          <div class="container"><div class="row align-items-center">
+            <div class="col-md-7">
+              <h1>Cozy knits<br>from Rs.190</h1>
+              <p class="fs-5 mt-3">Winter is coming, and so are the sweaters.</p>
+              <a href="#drops" class="btn btn-cocoa">Shop knitwear</a>
+            </div>
+            <div class="col-md-5 text-center"><img src="knit vest.jpeg" alt="knit vest"></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#home" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+    <button class="carousel-control-next" type="button" data-bs-target="#home" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+  </div>
+
+  <div class="container" id="categories">
+    <h2 class="section-title">Shop by vibe</h2>
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3"><a href="#drops"><img src="baggy demin.jpeg" class="cat-img" alt="denim"></a><h5 class="mt-3">Baggy Denim</h5></div>
+      <div class="col-6 col-md-3"><a href="#drops"><img src="knit vest.jpeg" class="cat-img" alt="knits"></a><h5 class="mt-3">Cozy Knits</h5></div>
+      <div class="col-6 col-md-3"><a href="#drops"><img src="dreamy dress.jpeg" class="cat-img" alt="dresses"></a><h5 class="mt-3">Dreamy Dresses</h5></div>
+      <div class="col-6 col-md-3"><a href="#drops"><img src="retro kick.jpeg" class="cat-img" alt="shoes"></a><h5 class="mt-3">Retro Kicks</h5></div>
+    </div>
+  </div>
+
+  <div class="container" id="drops">
+    <h2 class="section-title">Fresh thrift drops</h2>
+    <p class="text-center">Click any product to see details and add it to your cart.</p>
+    <div class="row g-4">
+
+      <div class="col-6 col-md-4 item">
+        <div class="card product-card" onclick="openProduct('Oversized Corduroy Jacket', 645, 'images/jacket.svg', 'A brown corduroy jacket with a relaxed fit. Warm, soft and goes over any hoodie or tee. Pre-washed and checked by us.')">
+          <img src="brown jacket.jpeg" alt="jacket">
+          <div class="card-body">
+            <h6>Oversized Corduroy Jacket</h6>
+            <p class="desc">Brown corduroy, relaxed fit, super warm.</p>
+            <b>Rs.645</b> <span class="old-price">1290</span> <span class="off">50% off</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 item">
+        <div class="card product-card" onclick="openProduct('Floral Midi Dress', 545, 'images/dress.svg', 'A flowy sage green midi dress with tiny cream flowers. Light cotton, perfect for cafe dates and college fests.')">
+          <img src="green dress.jpeg" alt="dress">
+          <div class="card-body">
+            <h6>Floral Midi Dress</h6>
+            <p class="desc">Sage green, flowy, tiny cream flowers.</p>
+            <b>Rs.545</b> <span class="old-price">1090</span> <span class="off">50% off</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 item">
+        <div class="card product-card" onclick="openProduct('Fuzzy Knit Vest', 445, 'images/vest.svg', 'A cream knit vest with sage stripes. Wear it over a white shirt for the classic academia look.')">
+          <img src="jacket.jpeg" alt="vest">
+          <div class="card-body">
+            <h6>Fuzzy Knit Vest</h6>
+            <p class="desc">Cream knit with sage stripes, academia vibe.</p>
+            <b>Rs.445</b> <span class="old-price">890</span> <span class="off">50% off</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 item">
+        <div class="card product-card" onclick="openProduct('Wide Leg Jeans', 745, 'images/jeans.svg', 'Baggy wide leg denim with a high waist. Soft faded blue, strong stitching and deep pockets.')">
+          <img src="wde.jpeg" alt="jeans">
+          <div class="card-body">
+            <h6>Wide Leg Jeans</h6>
+            <p class="desc">High waist, faded blue, very baggy.</p>
+            <b>Rs.745</b> <span class="old-price">1490</span> <span class="off">50% off</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 item">
+        <div class="card product-card" onclick="openProduct('Canvas Tote Bag', 190, 'images/tote.svg', 'A strong canvas tote with our SiSaSh print. Fits your laptop, books and lunch. Buy 1 Get 1 free this week.')">
+          <img src="canvas.jpeg" alt="tote">
+          <div class="card-body">
+            <h6>Canvas Tote Bag</h6>
+            <p class="desc">Strong canvas, fits laptop and books.</p>
+            <b>Rs.190</b> <span class="old-price">390</span> <span class="off">51% off</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 item">
+        <div class="card product-card" onclick="openProduct('Retro White Sneakers', 990, 'images/sneakers.svg', 'Clean white sneakers with a green stripe and brown sole. Light, comfy and good for daily college walks.')">
+          <img src="sneakers.jpeg" alt="sneakers">
+          <div class="card-body">
+            <h6>Retro White Sneakers</h6>
+            <p class="desc">White with green stripe, comfy sole.</p>
+            <b>Rs.990</b> <span class="old-price">1980</span> <span class="off">50% off</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="container" id="offers">
+    <h2 class="section-title">Special offers</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3"><div class="offer-box" style="background-color:var(--butter);"><h2>Rs.190</h2><p>Pick anything</p><a href="#drops" class="btn btn-cocoa btn-sm">Shop now</a></div></div>
+      <div class="col-md-6 col-lg-3"><div class="offer-box" style="background-color:var(--sage);"><h2>Rs.490</h2><p>Cosy knitwear</p><a href="#drops" class="btn btn-cocoa btn-sm">Shop now</a></div></div>
+      <div class="col-md-6 col-lg-3"><div class="offer-box" style="background-color:#d9c2a3;"><h2>B1G1</h2><p>Tote bags</p><a href="#drops" class="btn btn-cocoa btn-sm">Shop now</a></div></div>
+      <div class="col-md-6 col-lg-3"><div class="offer-box" style="background-color:#c9d5b5;"><h2>Rs.890</h2><p>Jackets and outerwear</p><a href="#drops" class="btn btn-cocoa btn-sm">Shop now</a></div></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2 class="section-title">The SiSaSh moodboard</h2>
+    <div class="mood-board">
+      <div class="mood" style="background-color:var(--sage); height:190px;">sunday flea market energy</div>
+      <div class="mood" style="background-color:var(--butter); height:120px;">oversized &gt; fitted</div>
+      <div class="mood" style="background-color:#d9c2a3; height:160px;">coffee, books and a brown cardigan</div>
+      <div class="mood" style="background-color:#c9d5b5; height:130px;">layer it up</div>
+      <div class="mood" style="background-color:var(--butter); height:200px;">your grandma's wardrobe is the new runway</div>
+      <div class="mood" style="background-color:var(--sage); height:110px;">wear it twice, love it forever</div>
+    </div>
+  </div>
+
+  <div class="news text-center" id="contact">
+    <div class="container">
+      <h2>Get the first look at every drop</h2>
+      <p>Join the SiSaSh circle and get 20% off your first order.</p>
+      <div class="row justify-content-center"><div class="col-md-6">
+        <div class="input-group">
+          <input type="email" class="form-control" id="mailBox" placeholder="enter your email">
+          <button class="btn btn-cocoa" onclick="joinUs()">Join us</button>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6"><h4>SiSaSh</h4><p>Thrifted fits for people who like their style with a story.</p></div>
+        <div class="col-md-6"><h5>Made by</h5><p>Sakshi, Siddhi and Shlok<br>First Year B.Tech, Nagpur</p></div>
+      </div>
+      <hr>
+      <p class="text-center mb-0">&copy; 2026 SiSaSh. Mini project, LA-II.</p>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content" style="background-color:var(--sand); border:2px solid var(--cocoa); border-radius:0;">
+        <div class="modal-body">
+          <button type="button" class="btn-close float-end" data-bs-dismiss="modal"></button>
+          <div class="row g-3">
+            <div class="col-md-6"><img id="pImg" class="w-100" style="border:2px solid var(--cocoa);" alt="product"></div>
+            <div class="col-md-6">
+              <h3 id="pName"></h3>
+              <h4 id="pPrice" class="text-success"></h4>
+              <p id="pInfo"></p>
+              <label>Size:</label>
+              <select class="form-select mb-3" id="pSize">
+                <option>S</option><option>M</option><option>L</option><option>XL</option>
+              </select>
+              <button class="btn btn-cocoa w-100" onclick="addToCart()">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="cartModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background-color:var(--sand); border:2px solid var(--cocoa); border-radius:0;">
+        <div class="modal-header"><h4>Your cart</h4><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body" id="cartList"></div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-dark" onclick="clearCart()">Clear cart</button>
+          <button class="btn btn-cocoa" onclick="checkout()">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    var cart = [];
+    var currentName = "";
+    var currentPrice = 0;
+
+    function openProduct(name, price, img, info) {
+      currentName = name;
+      currentPrice = price;
+      document.getElementById("pName").innerText = name;
+      document.getElementById("pPrice").innerText = "Rs." + price;
+      document.getElementById("pInfo").innerText = info;
+      document.getElementById("pImg").src = img;
+      new bootstrap.Modal(document.getElementById("productModal")).show();
+    }
+
+    function addToCart() {
+      var size = document.getElementById("pSize").value;
+      cart.push({ name: currentName + " (" + size + ")", price: currentPrice });
+      document.getElementById("cartCount").innerText = cart.length;
+      bootstrap.Modal.getInstance(document.getElementById("productModal")).hide();
+    }
+
+    function showCart() {
+      var text = "";
+      var total = 0;
+      if (cart.length == 0) {
+        text = "<p>Your cart is empty. Go thrift something!</p>";
+      } else {
+        for (var i = 0; i < cart.length; i++) {
+          text += "<p>" + cart[i].name + " - Rs." + cart[i].price + "</p>";
+          total += cart[i].price;
+        }
+        text += "<hr><h5>Total: Rs." + total + "</h5>";
+      }
+      document.getElementById("cartList").innerHTML = text;
+      bootstrap.Modal.getOrCreateInstance(document.getElementById("cartModal")).show();
+    }
+
+    function clearCart() {
+      cart = [];
+      document.getElementById("cartCount").innerText = 0;
+      showCart();
+    }
+
+    function checkout() {
+      if (cart.length == 0) {
+        alert("Add something to your cart first!");
+      } else {
+        alert("Order placed! Thank you for thrifting with SiSaSh.");
+        clearCart();
+      }
+    }
+
+    function searchItems() {
+      var word = document.getElementById("searchBox").value.toLowerCase();
+      var items = document.getElementsByClassName("item");
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].innerText.toLowerCase().includes(word)) {
+          items[i].style.display = "block";
+        } else {
+          items[i].style.display = "none";
+        }
+      }
+    }
+
+    function joinUs() {
+      var mail = document.getElementById("mailBox").value;
+      if (mail == "") {
+        alert("Please enter your email first.");
+      } else {
+        alert("Welcome to the circle! Check your inbox for the 20% off code.");
+        document.getElementById("mailBox").value = "";
+      }
+    }
+  </script>
+</body>
+</html>
